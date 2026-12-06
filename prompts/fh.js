@@ -1,0 +1,22 @@
+window.sl=ms=>new Promise(r=>setTimeout(r,ms));
+window.setv=(inp,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(inp,v);inp.dispatchEvent(new Event('input',{bubbles:true}));};
+window.btn=l=>[...document.querySelectorAll('button')].find(b=>b.offsetParent&&(b.getAttribute('aria-label')||b.innerText).trim().startsWith(l));
+window.startSlot=()=>[...document.querySelectorAll('button,div')].find(e=>e.offsetParent&&e.children.length<=2&&e.innerText.trim()==='시작');
+window.vpick=async(k)=>{const inp=[...document.querySelectorAll('input')].find(i=>i.placeholder==='애셋 검색');if(!inp)return 'noinp';
+ setv(inp,k);await sl(1800);
+ const el=[...document.querySelectorAll('div,span')].filter(e=>e.children.length==0&&e.textContent.trim()===k+'.jpg')[0];if(!el)return 'norow';
+ el.click();await sl(800);
+ const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&b.innerText.trim()==='프롬프트에 추가');if(b){b.click();await sl(1000);}
+ const tb=document.querySelector('[contenteditable=true][role=textbox]');tb.focus();document.execCommand('selectAll');document.execCommand('insertText',false,V[k]);await sl(500);
+ return [k,tb.innerText.length,!startSlot()];};
+window.vclr=async()=>{const c=btn('프롬프트 지우기');if(c){c.click();await sl(800);} return !!startSlot();};
+window.busy=()=>/\d+%/.test(document.body.innerText);
+window.vwait=async()=>{for(let i=0;i<18;i++){if(!busy())return true;await sl(2000);}return false;};
+window.vtiles=()=>{const obs=[...document.querySelectorAll('button')].filter(b=>(b.getAttribute('aria-label')||'')==='옵션 더보기'&&b.getBoundingClientRect().y>60);
+ return obs.map(b=>{let t=b;for(let i=0;i<6;i++){t=t.parentElement;if(t.querySelector('img,video'))break;}return [b,t];}).filter(([b,t])=>/play|videocam/.test(t.innerHTML)&&t.querySelector('img,video'));};
+window.dlv=async(j)=>{const [b,t]=vtiles()[j];t.scrollIntoView({block:'center'});await sl(400);b.click();await sl(800);
+ [...document.querySelectorAll('[role=menuitem]')].find(e=>e.offsetParent&&e.innerText.includes('다운로드')).click();await sl(800);
+ [...document.querySelectorAll('[role=menuitem]')].find(e=>e.offsetParent&&e.innerText.includes('720p')).click();await sl(3500);return j;};
+window.__oc=window.__oc||HTMLInputElement.prototype.click;
+HTMLInputElement.prototype.click=function(){if(this.type==='file'){this.setAttribute('data-cap','1');return;}return window.__oc.call(this);};
+window.upbtn=async()=>{[...document.querySelectorAll('button')].find(b=>b.offsetParent&&b.innerText.includes('미디어 업로드')).click();await sl(800);return !!document.querySelector('input[type=file][data-cap]');};
