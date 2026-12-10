@@ -7,6 +7,7 @@ if int(n)>=23: files+=['jcommon3.js']
 if int(n)>=25: files+=['jarctic.js']
 if int(n)>=28: files+=['jarctic2.js']
 if int(n)>=33: files+=['jant3.js']
+if int(n)>=40: files+=['jdesert.js']
 files+=[f'ep{n}.js']
 h='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>\n'+''.join(f'<script src="{f}"></script>\n' for f in files)+'</body></html>'
 open(f'ep{n}.html','w',encoding='utf-8').write(h)

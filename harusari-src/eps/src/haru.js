@@ -251,7 +251,15 @@ function drawHaru(P) {
   ctx.lineTo(-8, -62); ctx.lineTo(-28, -42); ctx.lineTo(-50, -60); ctx.lineTo(-70, -36); ctx.lineTo(-82, -28); ctx.closePath();
   fs(HC.hair, 6);
   ctx.beginPath(); ctx.moveTo(-60, -78); ctx.quadraticCurveTo(-30, -96, 10, -92); ctx.lineWidth = 6; ctx.strokeStyle = HC.hairHi; ctx.stroke();
-  if (p.hat) { // 큰 잎사귀 모자
+  if (p.hat === 3) { // 사막: 손수건 머리 덮개
+    ctx.save(); ctx.translate(0, -2);
+    ctx.beginPath(); ctx.moveTo(-96, 44); ctx.bezierCurveTo(-112, -50, -70, -104, 0, -108); ctx.bezierCurveTo(70, -104, 112, -50, 96, 44);
+    ctx.quadraticCurveTo(84, 58, 70, 40); ctx.bezierCurveTo(66, -2, 40, -30, 0, -32); ctx.bezierCurveTo(-40, -30, -66, -2, -70, 40); ctx.quadraticCurveTo(-84, 58, -96, 44); ctx.closePath(); fs('#FBF4E1', 7);
+    ctx.save(); ctx.clip(); ctx.strokeStyle = '#D9534F'; ctx.lineWidth = 8; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * 24, -112); ctx.lineTo(i * 30, 60); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(120,90,40,.12)'; ctx.fillRect(-120, 10, 240, 60); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-96, 44); ctx.bezierCurveTo(-112, -50, -70, -104, 0, -108); ctx.bezierCurveTo(70, -104, 112, -50, 96, 44); ctx.quadraticCurveTo(84, 58, 70, 40); ctx.bezierCurveTo(66, -2, 40, -30, 0, -32); ctx.bezierCurveTo(-40, -30, -66, -2, -70, 40); ctx.quadraticCurveTo(-84, 58, -96, 44); ctx.closePath(); ctx.lineWidth = 7; ctx.strokeStyle = OL; ctx.stroke();
+    ctx.restore();
+  } else if (p.hat) { // 큰 잎사귀 모자
     ctx.save(); ctx.translate(0, -84); ctx.rotate(p.hat === 2 ? 0.1 : -0.06);
     ctx.beginPath(); ctx.moveTo(-132, 8); ctx.bezierCurveTo(-128, -52, -66, -100, 0, -104); ctx.bezierCurveTo(70, -100, 134, -50, 132, 8);
     ctx.bezierCurveTo(98, -6, 70, 10, 40, -2); ctx.bezierCurveTo(14, 12, -14, 12, -40, -2); ctx.bezierCurveTo(-70, 10, -98, -6, -132, 8); ctx.closePath(); fs('#58B35E', 7, '#1E5A30');
