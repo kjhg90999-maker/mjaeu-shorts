@@ -29,6 +29,13 @@ def sandy(t0, t1, per=0.4, g=0.16):
 def sniff_t(t0, g=0.12):
     for i in range(3): n = int(0.1 * SR); S(t0 + i * 0.16, bp(nz(n), 1200, 5000) * bell_env(n), g, 0.2)
 
+def heli_s(t0, dur, g=0.17):
+    n = int(dur * SR); t = np.arange(n) / SR; x = bp(nz(n), 70, 650) + 0.5 * bp(nz(n), 900, 2200) * 0.3
+    env = 0.35 + 0.65 * np.maximum(0, np.sin(2 * np.pi * 13 * t)) ** 2
+    fade = np.minimum(1, t / 0.6) * np.minimum(1, np.maximum(0, (dur - t)) / 0.6)
+    S(t0, x * env * fade, g, 0.1, 0.1)
+if N_EP == 51:
+    heli_s(10.2, 19.4, 0.15); heli_s(29.4, 3.6, 0.1)
 # ── ep{N}.js 의 SFX 배열에서 소리 자동 배치 ──
 src = open(f'/home/claude/eps/src/ep{N_EP}.js', encoding='utf-8').read()
 blk = src[src.index('SFX = ['):]; blk = blk[:blk.index('];')]
@@ -36,12 +43,13 @@ for m in re.finditer(r"t0: ([\d.]+), t1: ([\d.]+), txt: '([^']*)'", blk):
     t0, t1, tx = float(m.group(1)), float(m.group(2)), m.group(3)
     pan = 0.1
     if '지글' in tx: S(t0, whoosh(max(1.0, t1 - t0), 2500, 7000, 0.4), 0.09)
+    elif '두두두' in tx: heli_s(t0, max(1.6, t1 - t0 + 0.6), 0.14)
     elif '터벅' in tx: sandy(t0, t1 + 0.4, 0.42, 0.17)
     elif '빙글' in tx: S(t0, slide(900, 300, 0.9, 6, 0.08), 0.2); S(t0 + 0.1, trombone(300, 200, 0.8), 0.07)
     elif '쫙' in tx: S(t0, whoosh(0.25, 500, 3500, 0.5), 0.3); S(t0 + 0.08, pop(300, 900, 0.1), 0.28)
     elif '후우' in tx: S(t0, whoosh(0.9, 300, 1500, 0.5), 0.1)
     elif '뎅뎅' in tx: [S(t0 + 0.55 * k, ding(660.0, 1.2), 0.2, 0.0, 0.3) for k in range(2)]
-    elif '다다다' in tx and N_EP in (41, 42, 43, 44): sandy(t0, t1 + 0.2, 0.22, 0.17)
+    elif '다다다' in tx and N_EP in (41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51): sandy(t0, t1 + 0.2, 0.22, 0.17)
     elif '우우웅' in tx: S(t0, whoosh(max(1.2, t1 - t0), 120, 900, 0.7), 0.2)
     elif '따끔' in tx or '쿨럭' in tx: pop_s(t0, 0.2); S(t0 + 0.02, blip(900, 0.08, 0.9, 1.4), 0.16)
     elif '퉤퉤' in tx: [S(t0 + 0.3 * k, whoosh(0.18, 800, 4000, 0.5), 0.2) for k in range(2)]
@@ -109,7 +117,7 @@ for tm2, f in [(57.3, 88), (57.8, 93), (58.3, 91), (58.9, 96), (59.4, 88)]: twin
 S(58.6, sparkle_s(0.6, 5, 3400), 0.2, 0.2, 0.3)
 
 # ── 음악 ──
-tp = {28: 0, 29: 2, 30: -2, 31: 3, 32: -1, 33: 0, 34: -2, 35: 2, 36: -1, 37: 3, 38: 1, 39: 0, 40: 0, 41: -2, 42: 2, 43: -1, 44: 3}[N_EP]
+tp = {28: 0, 29: 2, 30: -2, 31: 3, 32: -1, 33: 0, 34: -2, 35: 2, 36: -1, 37: 3, 38: 1, 39: 0, 40: 0, 41: -2, 42: 2, 43: -1, 44: 3, 45: 0, 46: -2, 47: 2, 48: 1, 49: -1, 50: 3, 51: 0}[N_EP]
 for m, g in [(52 + tp, .10), (59 + tp, .08)]: note_to(MUS, 0.0, pad(mtof(m), 3.5, 1.2, 1.2), g, 0, 0.5)
 drone(0.0, 5.4, 55 + tp, 0.2, 420)
 calm_section(5.4, 13.0, N_EP % 4, 0.15, 0.15, 0.11, bpm=72, transpose=tp)
