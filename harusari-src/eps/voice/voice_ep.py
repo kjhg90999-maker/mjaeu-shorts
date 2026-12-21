@@ -19,6 +19,8 @@ STY = {
     'SB': dict(sid=2, spd=1.0, st=5, gain=0.9),      # 솔 원시어 블립
     'R':  dict(sid=4, spd=0.93, st=-1, gain=1.0),    # 연구원 (EP39)
     'K':  dict(sid=4, spd=1.0, st=5, gain=1.0),      # 고조선 아이 (시즌 5)
+    'E':  dict(sid=0, spd=0.86, st=-2, gain=1.0),    # 고조선 촌장 (시즌 5)
+    'V':  dict(sid=5, spd=0.95, st=1, gain=1.0),     # 고조선 마을 어른 (시즌 5)
 }
 import importlib.util
 spec = importlib.util.spec_from_file_location('lines_ep', f'/home/claude/eps/voice/lines_{EPN}.py'); LM = importlib.util.module_from_spec(spec); spec.loader.exec_module(LM)

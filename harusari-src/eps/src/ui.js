@@ -39,7 +39,7 @@ function drawEnvChip(T, a = 1) {
   const E0 = EP.badgeT + 0.85; if (T < E0) return;
   const k = eoBack(seg(T, E0, E0 + 0.3)) * a;
   ctx.save(); ctx.translate(W - 48, 128); ctx.scale(k, k);
-  pill(-270, 8, 270, 84, '#E9F4FF', 6); if (EP.env.sun) { ctx.save(); ctx.translate(-228, 50); ctx.strokeStyle = '#E8912B'; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let i = 0; i < 8; i++) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(26, 0); ctx.stroke(); } ell(0, 0, 11, 11); fs('#FFD23F', 4.5, '#E8912B'); ctx.restore(); } else snowflake(-228, 50, 20, '#3B82C4', 5);
+  pill(-270, 8, 270, 84, '#E9F4FF', 6); if (EP.env.moon) { ctx.save(); ctx.translate(-228, 50); ell(0, 0, 17, 17); fs('#FFE08A', 4.5, '#C99A2B'); ell(8, -5, 14, 14); ctx.fillStyle = '#E9F4FF'; ctx.fill(); ctx.restore(); } else if (EP.env.sun) { ctx.save(); ctx.translate(-228, 50); ctx.strokeStyle = '#E8912B'; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let i = 0; i < 8; i++) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(26, 0); ctx.stroke(); } ell(0, 0, 11, 11); fs('#FFD23F', 4.5, '#E8912B'); ctx.restore(); } else snowflake(-228, 50, 20, '#3B82C4', 5);
   txt(EP.env.text, -118, 52, 52, '#1D4F86', { stroke: null });
   if (EP.env.rain) { ctx.save(); ctx.translate(-228, 50); ell(-8, -4, 17, 11); fs('#fff', 4, '#5A86B8'); ell(8, -10, 14, 12); fs('#fff', 4, '#5A86B8'); ell(0, -2, 22, 10); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#4A9BEA'; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (const dx of [-12, 0, 12]) { ctx.beginPath(); ctx.moveTo(dx, 14); ctx.lineTo(dx - 4, 26); ctx.stroke(); } ctx.restore(); }
   ctx.restore();

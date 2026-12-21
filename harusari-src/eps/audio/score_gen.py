@@ -57,7 +57,7 @@ for m in re.finditer(r"t0: ([\d.]+), t1: ([\d.]+), txt: '([^']*)'", blk):
     elif '헉헉' in tx: [S(t0 + 0.35 * k, whoosh(0.22, 500, 2200, 0.5), 0.1) for k in range(4)]
     elif '휘익' in tx or '휘이' in tx and '잉' not in tx: S(t0, slide(500, 1400, 0.5, 6, 0.08), 0.12)
     elif '풀썩' in tx: S(t0, thud(110, 0.18, 0.8), 0.3); S(t0 + 0.02, whoosh(0.35, 300, 2000, 0.5), 0.14)
-    elif '푸드덕' in tx: [S(t0 + 0.09 * k, whoosh(0.1, 1500, 5000, 0.5), 0.12) for k in range(6)]
+    elif '푸드덕' in tx or '파닥' in tx: [S(t0 + 0.09 * k, whoosh(0.1, 1500, 5000, 0.5), 0.12) for k in range(6)]
     elif '파릇' in tx or '촉촉' in tx or '콕' in tx: S(t0, sparkle_s(0.4, 3, 2400), 0.14, pan, 0.3)
     elif '으슬' in tx or '으스스' in tx: shiver_clicks(t0, t1 + 0.2, 0.2)
     elif '쓱쓱' in tx: S(t0, whoosh(0.5, 600, 3000, 0.5), 0.12)
@@ -77,8 +77,13 @@ for m in re.finditer(r"t0: ([\d.]+), t1: ([\d.]+), txt: '([^']*)'", blk):
     elif '덜덜' in tx: shiver_clicks(t0, t1 + 0.4, 0.3)
     elif '꼬옥' in tx or '꾹' in tx: S(t0, pop(300, 700, 0.1), 0.26); S(t0 + 0.03, thud(130, 0.1, 0.7), 0.2)
     elif '차갑' in tx: S(t0, whoosh(0.5, 600, 3500, 0.5), 0.12); S(t0 + 0.1, trombone(280, 200, 0.7), 0.05)
+    elif '짝짝' in tx: [S(t0 + 0.22 * k, thud(260, 0.05, 0.9), 0.26) for k in range(3)]
+    elif '콜록' in tx: [S(t0 + 0.3 * k, whoosh(0.12, 600, 3000, 0.5), 0.14) for k in range(3)]
+    elif '쿨쿨' in tx: [S(t0 + 0.9 * k, trombone(130, 100, 0.6), 0.1) for k in range(2)]
+    elif '와아' in tx: S(t0, whoosh(max(1.2, t1 - t0), 500, 3500, 0.6), 0.12)
+    elif '펑' in tx: boom(t0, 0.3); S(t0, whoosh(0.6, 200, 2500, 0.6), 0.15)
     elif '톡' in tx or '탁' in tx or '턱' in tx or '딱' in tx: S(t0, thud(220, 0.06, 0.9), 0.28); S(t0 + 0.01, blip(1400, 0.04, 0.9, 0.5), 0.14)
-    elif '쪼르륵' in tx: [S(t0 + 0.16 * k, drip(), 0.16) for k in range(5)]; S(t0, glug(1.0), 0.16)
+    elif '쪼르륵' in tx or '졸졸' in tx: [S(t0 + 0.16 * k, drip(), 0.16) for k in range(5)]; S(t0, glug(1.0), 0.16)
     elif '휙' in tx: S(t0, whoosh(0.4, 400, 2600, 0.5), 0.22)
     elif '냠냠' in tx: [S(t0 + 0.28 * k, pop(400 + 80 * (k % 2), 700, 0.08), 0.2) for k in range(4)]
     elif '킁킁' in tx: sniff_t(t0, 0.13); sniff_t(t0 + 0.6, 0.1)
@@ -88,11 +93,11 @@ for m in re.finditer(r"t0: ([\d.]+), t1: ([\d.]+), txt: '([^']*)'", blk):
     elif '보글' in tx: [S(t0 + 0.16 * k, pop(300 + 60 * (k % 3), 600, 0.07), 0.15) for k in range(7)]
     elif '우르릉' in tx or '쾅' in tx: boom(t0, 0.5); S(t0, whoosh(1.2, 80, 900, 0.7), 0.2)
     elif '살랑' in tx: S(t0, whoosh(1.2, 300, 2500, 0.5), 0.08)
-    elif '슥슥' in tx or '사각' in tx: [S(t0 + 0.18 * k, whoosh(0.16, 1500, 5000, 0.5), 0.1) for k in range(5)]
-    elif '치익' in tx or '촤악' in tx: S(t0, whoosh(0.9, 1500, 6000, 0.6), 0.2)
+    elif '슥슥' in tx or '사각' in tx or '바스락' in tx or '싹둑' in tx: [S(t0 + 0.18 * k, whoosh(0.16, 1500, 5000, 0.5), 0.1) for k in range(5)]
+    elif '치익' in tx or '촤악' in tx or '첨벙' in tx or '철썩' in tx: S(t0, whoosh(0.9, 1500, 6000, 0.6), 0.2)
     elif '꼬르륵' in tx: S(t0, trombone(120, 70, 0.6), 0.14); S(t0 + 0.5, trombone(100, 60, 0.4), 0.1)
     elif '으르렁' in tx: S(t0, trombone(110, 90, 1.0), 0.16)
-    elif '쏴아' in tx: S(t0, whoosh(max(1.0, t1 - t0), 400, 5000, 0.6), 0.16)
+    elif '쏴아' in tx or '콸콸' in tx: S(t0, whoosh(max(1.0, t1 - t0), 400, 5000, 0.6), 0.16)
     elif '덜컹' in tx: [S(t0 + 0.28 * k, thud(70, 0.25, 0.9), 0.22) for k in range(4)]; S(t0, slide(120, 80, 1.0, 10, 0.1), 0.12)
     elif '핑글' in tx: S(t0, slide(900, 300, 0.9, 6, 0.08), 0.2); S(t0 + 0.1, trombone(300, 200, 0.8), 0.07)
     elif '꽥꽥' in tx: [S(t0 + 0.35 * k, trombone(520, 420, 0.18), 0.1) for k in range(3)]
@@ -126,7 +131,7 @@ for tm2, f in [(57.3, 88), (57.8, 93), (58.3, 91), (58.9, 96), (59.4, 88)]: twin
 S(58.6, sparkle_s(0.6, 5, 3400), 0.2, 0.2, 0.3)
 
 # ── 음악 ──
-tp = {28: 0, 29: 2, 30: -2, 31: 3, 32: -1, 33: 0, 34: -2, 35: 2, 36: -1, 37: 3, 38: 1, 39: 0, 40: 0, 41: -2, 42: 2, 43: -1, 44: 3, 45: 0, 46: -2, 47: 2, 48: 1, 49: -1, 50: 3, 51: 0, 52: 2, 53: -2, 54: 1, 55: -1, 56: 3}[N_EP]
+tp = {28: 0, 29: 2, 30: -2, 31: 3, 32: -1, 33: 0, 34: -2, 35: 2, 36: -1, 37: 3, 38: 1, 39: 0, 40: 0, 41: -2, 42: 2, 43: -1, 44: 3, 45: 0, 46: -2, 47: 2, 48: 1, 49: -1, 50: 3, 51: 0, 52: 2, 53: -2, 54: 1, 55: -1, 56: 3, 57: 2, 58: -2, 59: 1, 60: -1, 61: 3, 62: -2, 63: 0}[N_EP]
 for m, g in [(52 + tp, .10), (59 + tp, .08)]: note_to(MUS, 0.0, pad(mtof(m), 3.5, 1.2, 1.2), g, 0, 0.5)
 drone(0.0, 5.4, 55 + tp, 0.2, 420)
 calm_section(5.4, 13.0, N_EP % 4, 0.15, 0.15, 0.11, bpm=72, transpose=tp)

@@ -148,7 +148,7 @@ function gDrip(x, y, T, a = 1, n = 3) { for (let i = 0; i < n; i++) { const ph =
 // ── 고조선 사람 (삼베옷 · 상투). kind: 'kid' ──
 function gVillager(x, feet, s, T, o = {}) {
   const fl = o.flip || 1, kid = o.kind === 'kid', bob = Math.sin(T * 3) * 2, tk = o.talk ? Math.abs(Math.sin(T * 12)) : 0, wk = o.walk || { legL: 0, legR: 0 };
-  const K = kid ? 0.82 : 1, HZ = kid ? 1.12 : 1, CL = o.cloth || '#EFE6CF', CD = '#B5533C', SK = '#F4C9A0', HR = '#2B2020';
+  const K = kid ? 0.82 : 1, HZ = kid ? 1.12 : 1, CL = o.cloth || '#EFE6CF', CD = '#B5533C', SK = '#F4C9A0', HR = o.hair || '#2B2020';
   ctx.save(); ctx.translate(x, feet); ctx.scale(s * fl * K, s * K); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   ell(0, 4, 80, 14); ctx.fillStyle = 'rgba(30,50,20,.22)'; ctx.fill();
   for (const sd of [-1, 1]) { const sw = (sd < 0 ? wk.legL : wk.legR) * 0.6; ctx.save(); ctx.translate(sd * 26, -66); ctx.rotate(sw * D2R); rrect(-18, 0, 36, 62, 14); fs('#E4D8B8', 6); rrect(-24, 46, 52, 22, 10); fs('#C9A45C', 6); ctx.restore(); }
@@ -165,6 +165,7 @@ function gVillager(x, feet, s, T, o = {}) {
   ctx.save(); ell(0, hy + 2, hr, 72 * HZ); ctx.clip(); ctx.beginPath(); ctx.moveTo(-hr - 10, hy - 90); ctx.lineTo(hr + 10, hy - 90); ctx.lineTo(hr + 10, hy - 26); ctx.quadraticCurveTo(0, hy - 46, -hr - 10, hy - 26); ctx.closePath(); ctx.fillStyle = HR; ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.moveTo(-hr, hy - 24); ctx.quadraticCurveTo(0, hy - 44, hr, hy - 24); ctx.lineWidth = 12; ctx.strokeStyle = CD; ctx.stroke();
   ell(0, hy + 2, hr, 72 * HZ); ctx.lineWidth = 6; ctx.strokeStyle = OL; ctx.stroke();
+  if (o.beard) { ctx.beginPath(); ctx.moveTo(-42, hy + 40); ctx.quadraticCurveTo(0, hy + 150, 42, hy + 40); ctx.quadraticCurveTo(0, hy + 74, -42, hy + 40); ctx.closePath(); fs('#EDEDED', 5); }
   for (const sd of [-1, 1]) { const wide = o.eyes === 'wide'; ell(sd * 28 * HZ, hy + 8, wide ? 12 : 9, wide ? 14 : 11); ctx.fillStyle = wide ? '#fff' : OL; ctx.fill(); if (wide) { ctx.lineWidth = 4; ctx.strokeStyle = OL; ctx.stroke(); ell(sd * 28 * HZ, hy + 10, 5, 6); ctx.fillStyle = OL; ctx.fill(); } }
   if (kid) for (const sd of [-1, 1]) { ell(sd * 52, hy + 30, 14, 8); ctx.fillStyle = 'rgba(240,120,110,.45)'; ctx.fill(); }
   ell(0, hy + 22, 11, 9); fs('#E88A78', 4);
