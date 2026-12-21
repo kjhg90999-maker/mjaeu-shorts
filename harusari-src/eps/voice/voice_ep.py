@@ -18,6 +18,7 @@ STY = {
     'S':  dict(sid=1, spd=0.92, st=3, gain=1.0),     # 솔 (또박또박한 외국어 억양)
     'SB': dict(sid=2, spd=1.0, st=5, gain=0.9),      # 솔 원시어 블립
     'R':  dict(sid=4, spd=0.93, st=-1, gain=1.0),    # 연구원 (EP39)
+    'K':  dict(sid=4, spd=1.0, st=5, gain=1.0),      # 고조선 아이 (시즌 5)
 }
 import importlib.util
 spec = importlib.util.spec_from_file_location('lines_ep', f'/home/claude/eps/voice/lines_{EPN}.py'); LM = importlib.util.module_from_spec(spec); spec.loader.exec_module(LM)
